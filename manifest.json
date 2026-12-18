@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Copilot 会话导出器 — Copilot Chat Exporter",
+  "short_name": "Copilot 导出器",
+  "version": "1.0.0",
+  "description": "一键导出 copilot.cloud.microsoft 的全部会话：Claude 查看器 ZIP、Markdown（每会话一个文件）、合并 Markdown 或原始 JSON。数据仅在本机浏览器处理。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Copilot 会话导出器",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "scripting",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://copilot.cloud.microsoft/*",
+        "https://m365.cloud.microsoft/*",
+        "https://microsoft365.com/*",
+        "https://www.microsoft365.com/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://copilot.cloud.microsoft/*",
+        "https://m365.cloud.microsoft/*",
+        "https://microsoft365.com/*",
+        "https://www.microsoft365.com/*"
+      ],
+      "js": [
+        "src/ui.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

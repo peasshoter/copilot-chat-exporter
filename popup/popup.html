@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+  <title>Copilot 会话导出器</title>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="logo" aria-hidden="true">⤓</div>
+      <div>
+        <div class="title">Copilot 会话导出器</div>
+        <div class="ver">v1.0.0 · Microsoft 365 Copilot 会话导出</div>
+      </div>
+    </header>
+
+    <div id="status" class="status wait">
+      <span class="dot"></span><span id="statusText">正在检测当前标签页…</span>
+    </div>
+
+    <button id="toggle" class="btn primary" type="button" disabled>打开导出面板</button>
+    <a id="openSite" class="btn ghost" href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener">前往 copilot.cloud.microsoft ↗</a>
+
+    <div class="tips">
+      <div class="tip"><b>1.</b> 在已登录的 <code>copilot.cloud.microsoft</code> 页面点击上方按钮，右下角会出现「导出会话」浮动面板。</div>
+      <div class="tip"><b>2.</b> 面板里点击「抓取全部会话」，等待进度完成。</div>
+      <div class="tip"><b>3.</b> 选择「Claude 查看器 ZIP」即可直接拖进 Claude 数据查看器；也可导出 Markdown（每会话一个文件）、合并 Markdown 或原始 JSON。</div>
+    </div>
+
+    <footer class="foot">🔒 会话数据仅在本机浏览器内抓取与生成，不上传任何服务器</footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

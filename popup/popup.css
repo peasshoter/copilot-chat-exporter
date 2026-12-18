@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #ffffff; }
+body { width: 336px; color: #1b1f27; font: 13px/1.5 "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif; }
+.wrap { padding: 14px 14px 11px; display: flex; flex-direction: column; gap: 10px; }
+.head { display: flex; align-items: center; gap: 10px; }
+.logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #0f6cbd 0%, #5b5fc7 100%); color: #fff; font-size: 19px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.title { font-size: 15px; font-weight: 700; line-height: 1.25; }
+.ver { font-size: 11px; color: #667085; margin-top: 1px; }
+.status { display: flex; align-items: flex-start; gap: 7px; padding: 8px 9px; border-radius: 9px; background: #f4f6fa; font-size: 12px; color: #344054; word-break: break-word; }
+.status .dot { width: 8px; height: 8px; border-radius: 50%; background: #d97706; margin-top: 4px; flex-shrink: 0; }
+.status.ok .dot { background: #16a34a; }
+.status.err .dot { background: #dc2626; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; height: 34px; border-radius: 9px; font: 600 13px "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; cursor: pointer; text-decoration: none; border: 1px solid #cfd6e2; background: #fff; color: #1b1f27; }
+.btn:hover:not(:disabled) { background: #f2f5fa; }
+.btn.primary { background: #0f6cbd; border-color: #0f6cbd; color: #fff; }
+.btn.primary:hover:not(:disabled) { background: #0d5ea6; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.ghost { color: #0f6cbd; border-color: #b6d3f7; background: #f5f9ff; }
+.btn.ghost:hover { background: #e8f2ff; }
+.tips { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #475467; }
+.tip b { color: #0f6cbd; }
+.tip code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 11px; background: #eef2f8; padding: 1px 4px; border-radius: 4px; }
+.foot { font-size: 11px; color: #98a2b3; text-align: center; padding-top: 8px; border-top: 1px solid #eef1f5; }
