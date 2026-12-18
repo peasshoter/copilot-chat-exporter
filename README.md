@@ -1,9 +1,11 @@
 # Copilot 会话导出器（Copilot Chat Exporter）
 
+**简体中文** · [English](README.en.md)
+
 一个 Chrome / Edge 浏览器扩展（Manifest V3），用于把 **https://copilot.cloud.microsoft/**（Microsoft 365 Copilot Chat，含 `m365.cloud.microsoft`、`microsoft365.com/chat` 等同源应用）里的历史会话导出到本地。
 
 - 一键抓取**全部**历史会话，不需要逐个点开页面
-- 支持导出为 **Claude 数据查看器 ZIP**（可直接拖进 Claude 数据查看器 v5.6 单文件页面浏览、搜索、统计）
+- 支持导出为 **Claude 数据查看器 ZIP**（可直接拖进 [Claude 数据查看器](https://github.com/crownleo/ClaudeViewer) 的 `claude_viewer_v5.6.html` 单文件页面浏览、搜索、统计）
 - 也支持 **Markdown（每会话一个文件 / 合并单文件）** 与 **原始 JSON**
 - 全程在浏览器本机处理，**不上传任何数据**
 
@@ -32,7 +34,7 @@
 
 ### 方式 A：使用打包好的 ZIP（推荐）
 
-1. 从 [Releases](https://github.com/peasshoter/copilot-chat-exporter/releases/latest) 下载 `copilot-chat-exporter-v1.0.0.zip` 并解压到任意文件夹（例如 `D://Tools//copilot-chat-exporter//`），确保文件夹里直接能看到 `manifest.json`。
+1. 从 [Releases](https://github.com/peasshoter/copilot-chat-exporter/releases/latest) 下载 `copilot-chat-exporter-v1.0.0.zip` 并解压到任意文件夹（例如 `D:\Tools\copilot-chat-exporter\`），确保文件夹里直接能看到 `manifest.json`。
 2. 打开扩展管理页：
    - Chrome：`chrome://extensions/`
    - Edge：`edge://extensions/`
@@ -73,14 +75,16 @@ git clone https://github.com/peasshoter/copilot-chat-exporter.git
 
 | 按钮 | 产出文件 | 内容与适用场景 |
 | --- | --- | --- |
-| 📦 **Claude 查看器 ZIP**（推荐） | `copilot_claude_export_YYYY-MM-DD_HHmm.zip` | 专为 Claude 数据查看器（兼容 v5.6 导出结构）准备：`conversations.json` + `users.json` + `markdown/` + `copilot_raw.json` + `README.txt` |
+| 📦 **Claude 查看器 ZIP**（推荐） | `copilot_claude_export_YYYY-MM-DD_HHmm.zip` | 专为 [Claude 数据查看器](https://github.com/crownleo/ClaudeViewer)（兼容 v5.6 导出结构）准备：`conversations.json` + `users.json` + `markdown/` + `copilot_raw.json` + `README.txt` |
 | 🗂 Markdown 打包 | `copilot_markdown_YYYY-MM-DD_HHmm.zip` | `index.md` 目录 + `conversations/001_标题.md`，**每个会话一个文件**，适合 Obsidian / 笔记软件 / Git 归档 |
 | 📄 合并 Markdown | `copilot_conversations_YYYY-MM-DD_HHmm.md` | 所有会话合并成一个 `.md` 文件 |
 | 🧾 原始 JSON | `copilot_raw_YYYY-MM-DD_HHmm.json` | `GetChats` 列表 + `GetConversation` 原始响应（含被过滤的内部消息），便于排查或二次处理 |
 
 ### 在 Claude 数据查看器中查看
 
-1. 在浏览器中打开 Claude 数据查看器（`claude_viewer_v5.6.html` 等单文件 HTML 版本）。
+> 查看器项目地址：<https://github.com/crownleo/ClaudeViewer>（本项目按 v5.6 的 `claude_viewer_v5.6.html` 验证；仓库现已更新到 v6.0，新版本请自行确认对本导出 ZIP 的兼容性）。
+
+1. 在浏览器中打开 Claude 数据查看器（如 `claude_viewer_v5.6.html` 单文件页面，或项目提供的在线体验版）。
 2. 把 `copilot_claude_export_*.zip` 直接拖进页面（或点「选择文件」）。
 3. 左侧会列出全部 Copilot 会话（按最后活跃时间排序），支持阅读、全文搜索、统计、收藏、标签、导出 MD 等原有功能。
 
@@ -235,7 +239,8 @@ copilot-chat-exporter/            ← 仓库根目录即扩展目录
 ├── icons/                 16/32/48/128 PNG + logo.svg
 ├── docs/screenshots/      界面截图
 ├── LICENSE                MIT
-└── README.md
+├── README.md              简体中文说明
+└── README.en.md           English documentation
 ```
 
 ---
